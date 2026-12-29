@@ -41,18 +41,18 @@ export const projects: Project[] = [
     summary:
       "Optimizes energy distribution and resource allocation on an isolated island.",
     flow: {
-      inputs: ["Energy", "Resources"],
+      inputs: ["Water", "Food", "Solar power", "Battery reserves"],
       core: "OneIsland",
-      outputs: ["Energy distribution", "Resource allocation"],
+      outputs: ["Shortages predicted", "Surplus matched to need"],
     },
     architecture: [
-      "Models a single isolated island and the energy and resources it has to share out.",
-      "Handles energy distribution and resource allocation in one place.",
-      "Runs as a web app.",
+      "Tracks water, food, solar power, and battery reserves across island communities.",
+      "Predicts shortages before a storm hits, with live storm tracking.",
+      "Matches surplus to need, protecting critical medical needs first.",
     ],
-    outcomes: ["Built for a hackathon in August 2026 and deployed on Vercel."],
+    outcomes: ["Built for a hackathon in August 2026 and deployed on Vercel, with a live demo for Vanuatu."],
     tags: ["Vercel", "Optimization", "Energy", "Web app"],
-    liveUrl: "https://one-island-vercel.app",
+    liveUrl: "https://one-island.vercel.app",
     repoUrl: null,
   },
   {
