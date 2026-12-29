@@ -9,10 +9,13 @@ export const extracurriculars: ExperienceGroup[] = [
     summary: "Stock market game, case competition, and economics team.",
     entries: [
       {
-        title: "Ithaca",
-        meta: "Current",
-        detail: "Competing in a stock market game.",
-        link: null,
+        title: "Ithaca College High School Investment Competition",
+        meta: "2026–2027",
+        detail: "Currently competing in this stock market game.",
+        link: {
+          label: "About the competition",
+          url: "https://www.ithaca.edu/academics/school-business/high-school-investment-competition",
+        },
       },
       {
         title: "Harvard Crimson Global Case Competition",
