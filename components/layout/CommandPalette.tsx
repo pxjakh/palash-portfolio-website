@@ -100,11 +100,9 @@ export function CommandPalette({ onClose, onOpenProject }: Props) {
     ...[
       { id: "github", label: "Open GitHub", url: profile.github.url },
       { id: "linkedin", label: "Open LinkedIn", url: profile.linkedin.url },
+      { id: "devpost", label: "Open Devpost", url: profile.devpost.url },
       { id: "cybersmart", label: "Open CyberSmart Youth", url: cybersmart.siteUrl },
       { id: "article", label: "Read the Ghost Compute article", url: featuredArticle.url },
-      ...(profile.devpost
-        ? [{ id: "devpost", label: "Open Devpost", url: profile.devpost.url }]
-        : []),
     ].map((link): Command => ({
       id: link.id,
       group: "Links",

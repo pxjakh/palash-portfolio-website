@@ -39,8 +39,10 @@ export const profile = {
     label: "linkedin.com/in/palashjakhotia",
     url: "https://www.linkedin.com/in/palashjakhotia/",
   },
-  /** Set to the profile URL and Devpost appears in Contact and the command palette. */
-  devpost: null as { label: string; url: string } | null,
+  devpost: {
+    label: "devpost.com/palashjakhotia",
+    url: "https://devpost.com/palashjakhotia",
+  },
 };
 
 /** `nested` parts sit inside another section, so only the command palette lists them. */

@@ -29,7 +29,7 @@ export interface Project {
   subtitle?: string;
   context: string;
   date: string | null;
-  status?: "In progress";
+  status?: "In progress" | "Submitted";
   categories: ProjectCategory[];
   summary: string;
   flow: ProjectFlow;

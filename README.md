@@ -35,7 +35,6 @@ Links that are not public yet are set to `null`. Replace `null` with a URL and t
 
 - `liveUrl`, `repoUrl`, `devpostUrl`, and `videoUrl` on each project
 - `link` on each award and extracurricular, for write-ups and certificates
-- `devpost` in `data/profile.ts`
 
 ## How it is built
 
