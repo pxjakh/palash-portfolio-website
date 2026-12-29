@@ -11,6 +11,7 @@ export interface Skill {
 }
 
 const honestodds: Evidence = { label: "HonestOdds", projectId: "honestodds" };
+const allheard: Evidence = { label: "AllHeard", projectId: "allheard" };
 const lastwatt: Evidence = { label: "LastWatt", projectId: "lastwatt" };
 const doppelneuron: Evidence = { label: "Doppelneuron", projectId: "doppelneuron" };
 const shadebell: Evidence = { label: "ShadeBell", projectId: "shadebell" };
@@ -34,8 +35,8 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
     title: "Programming",
     skills: [
       { name: "Python", evidence: [honestodds, lastwatt] },
-      { name: "JavaScript", evidence: [doppelneuron, shadebell, cybersmart] },
-      { name: "HTML & CSS", evidence: [cybersmart, oneisland, shadebell] },
+      { name: "JavaScript", evidence: [allheard, doppelneuron, shadebell, cybersmart] },
+      { name: "HTML & CSS", evidence: [cybersmart, allheard, oneisland, shadebell] },
     ],
   },
   {

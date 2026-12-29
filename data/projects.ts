@@ -40,6 +40,37 @@ export const projects: Project[] = [
     videoUrl: "https://www.youtube.com/watch?v=FfbLzeYAOEg",
   },
   {
+    id: "allheard",
+    kind: "hackathon",
+    title: "AllHeard",
+    context: "VentureForge",
+    date: "Dec 2026",
+    status: "Submitted",
+    categories: ["Web / Hackathons"],
+    summary:
+      "When a kitchen swaps an ingredient, it shows which dishes changed allergens, tells servers what to say, and has each one confirm it.",
+    flow: {
+      inputs: ["What ran out", "What goes in instead"],
+      core: "Allergen check",
+      outputs: ["Dishes that changed", "Words for guests", "Every server confirms"],
+    },
+    architecture: [
+      "Tracks the nine major US allergens and the exact nut, fish, or shellfish, so swapping walnut for cashew still gets flagged.",
+      "Marks an ingredient “can’t confirm” if nobody has read its label, and never as free of allergens.",
+      "Counts a change as heard only when a server picks the correct statement. Anyone who arrives mid-shift has to confirm it too.",
+      "Works offline after the first visit, with no account or tracking.",
+    ],
+    outcomes: [
+      "Built for independent restaurants and cafes, in the Community and Social Good track.",
+      "Runs on one shared tablet for now. It hasn’t been tried in a real restaurant yet.",
+    ],
+    tags: ["JavaScript", "Food safety", "Offline app", "Playwright"],
+    liveUrl: "https://pxjakh.github.io/AllHeard/",
+    repoUrl: "https://github.com/pxjakh/AllHeard",
+    devpostUrl: "https://devpost.com/software/allheard",
+    videoUrl: "https://www.youtube.com/watch?v=It4U05OgELI",
+  },
+  {
     id: "lastwatt",
     kind: "hackathon",
     title: "LastWatt",
