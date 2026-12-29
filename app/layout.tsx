@@ -13,7 +13,7 @@ const archivo = Archivo({
 });
 
 const description =
-  "Palash Jakhotia builds financial tools and software where AI, computer science, quantitative finance, and fintech meet. Class of 2029, South Forsyth High School.";
+  "Palash Jakhotia is a student at South Forsyth High School, Class of 2029, aspiring to work where AI, computer science, quantitative finance, and fintech meet.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

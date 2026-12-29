@@ -8,7 +8,7 @@ export const profile = {
   school: "South Forsyth High School",
   location: "Cumming, GA",
   intro:
-    "I work where AI, computer science, quantitative finance, and fintech meet.",
+    "Aspiring to work where AI, computer science, quantitative finance, and fintech meet.",
   roles: [
     "Quantitative Finance",
     "AI & Machine Learning",
