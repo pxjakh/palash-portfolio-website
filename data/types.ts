@@ -16,7 +16,9 @@ export type SectionId =
 
 export interface Certification {
   name: string;
-  detail: string;
+  issuer: string;
+  issued: string;
+  expires?: string;
   /** The public credential page. Null until there is one to link. */
   url: string | null;
 }

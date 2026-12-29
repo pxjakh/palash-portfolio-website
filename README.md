@@ -34,7 +34,7 @@ All copy lives in `data/`. Components never need to change for a content update.
 Links that are not public yet are set to `null`. Replace `null` with a URL and the button appears:
 
 - `liveUrl`, `repoUrl`, `devpostUrl`, and `videoUrl` on each project
-- `url` on each certification in `data/profile.ts`
+- `url` on each certification in `data/profile.ts`: a web address, or a file in `public/certificates`
 - `link` on each award and extracurricular, for write-ups and certificates
 
 ## How it is built
