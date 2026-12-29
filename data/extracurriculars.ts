@@ -6,16 +6,13 @@ export const extracurriculars: ExperienceGroup[] = [
     id: "economics",
     icon: "economics",
     title: "Economics & Finance",
-    summary: "Case competitions, economics team, and applied math.",
+    summary: "Stock market game, case competition, and economics team.",
     entries: [
       {
-        title: "Take AIM",
-        meta: "Georgia Tech & INFORMS",
-        detail: "Reached the Presentation Stage with Team Math4Life.",
-        link: {
-          label: "About Take AIM",
-          url: "https://sites.google.com/view/informs-k-12-outreach-network/take-aim-competition",
-        },
+        title: "Ithaca",
+        meta: "Current",
+        detail: "Competing in a stock market game.",
+        link: null,
       },
       {
         title: "Harvard Crimson Global Case Competition",

@@ -12,7 +12,7 @@ export const projects: Project[] = [
     id: "honestodds",
     kind: "hackathon",
     title: "HonestOdds",
-    context: "AI in Finance hackathon",
+    context: "Built for AI in Finance hackathon",
     date: "Dec 2026",
     categories: ["AI & Fintech", "Web / Hackathons", "Research"],
     summary:
@@ -44,6 +44,7 @@ export const projects: Project[] = [
     title: "LastWatt",
     context: "HackOut! 2027",
     date: "Dec 2026",
+    status: "In progress",
     categories: ["Web / Hackathons"],
     summary:
       "Decides who can safely rely on one shared battery during a power cut, and gives each person a yes with times or a clear no.",
@@ -71,7 +72,7 @@ export const projects: Project[] = [
     id: "doppelneuron",
     kind: "hackathon",
     title: "Doppelneuron",
-    context: "NeuroQuest 2026",
+    context: "Built for NeuroQuest 2026",
     date: "Dec 2026",
     categories: ["Research", "Web / Hackathons"],
     summary:
@@ -102,6 +103,7 @@ export const projects: Project[] = [
     title: "ShadeBell",
     context: "UniHacks",
     date: "Dec 2026",
+    status: "In progress",
     categories: ["Web / Hackathons"],
     summary:
       "Moves lessons to cooler rooms and hours in schools without air conditioning, so extreme heat doesn’t have to close them.",
