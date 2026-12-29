@@ -1,4 +1,4 @@
-import type { SectionId } from "./types";
+import type { Certification, SectionId } from "./types";
 
 export const profile = {
   name: "Palash Jakhotia",
@@ -23,16 +23,24 @@ export const profile = {
       name: "OpenAI Academy: Apply AI at Work",
       detail:
         "Pathway completed: AI Foundations, Applied AI Foundations, Agents and Workflows",
+      url: null,
     },
     {
       name: "AI Skills Passport",
       detail: "EY and Microsoft",
+      url: null,
     },
     {
       name: "Microsoft Office Specialist",
       detail: "PowerPoint Associate, Microsoft 365 Apps",
+      url: null,
     },
-  ],
+    {
+      name: "Claude Academy: Claude 101",
+      detail: "Anthropic, Dec 2026",
+      url: null,
+    },
+  ] as Certification[],
   email: "palashjakhotia@gmail.com",
   github: { label: "github.com/pxjakh", url: "https://github.com/pxjakh" },
   linkedin: {

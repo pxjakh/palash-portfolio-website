@@ -14,6 +14,13 @@ export type SectionId =
   | "awards"
   | "contact";
 
+export interface Certification {
+  name: string;
+  detail: string;
+  /** The public credential page. Null until there is one to link. */
+  url: string | null;
+}
+
 export type ProjectCategory = "AI & Fintech" | "Web / Hackathons" | "Research";
 
 export interface ProjectFlow {
