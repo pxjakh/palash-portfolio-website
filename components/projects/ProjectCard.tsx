@@ -1,0 +1,74 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { useSite } from "@/components/layout/Providers";
+import { trackSpotlight } from "@/components/ui/spotlight";
+import type { Project } from "@/data/types";
+import { FlowDiagram } from "./FlowDiagram";
+
+export function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
+  const { openProject } = useSite();
+  return (
+    <motion.li
+      layout
+      className={wide ? "md:col-span-2" : ""}
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ type: "spring", stiffness: 260, damping: 30 }}
+    >
+      <article
+        onPointerMove={trackSpotlight}
+        className={`glass spotlight group relative grid h-full gap-8 p-6 md:p-8 ${
+          wide ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""
+        }`}
+      >
+        <div className="flex h-full flex-col">
+          <p className="text-sm text-muted">
+            {project.context}
+            {project.date && `, ${project.date}`}
+          </p>
+          <h3
+            className={`mt-3 font-semibold tracking-tight text-balance ${
+              wide ? "text-3xl md:text-5xl" : "text-2xl md:text-[1.75rem]"
+            } leading-[1.12]`}
+          >
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => openProject(project.id)}
+              className="cursor-pointer text-left after:absolute after:inset-0 after:z-10 after:rounded-[1.25rem]"
+            >
+              {project.title}
+            </button>
+          </h3>
+          {project.subtitle && (
+            <p className="mt-1 text-lg text-copper-ink">{project.subtitle}</p>
+          )}
+          <p className="mt-4 max-w-prose text-muted">{project.summary}</p>
+          <div className="mt-auto flex items-end justify-between gap-4 pt-7">
+            <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+              {project.tags.map((tag) => (
+                <li key={tag} className="tag">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            <span
+              aria-hidden
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-line transition duration-300 group-hover:rotate-45 group-hover:border-copper group-hover:bg-copper group-hover:text-on-copper"
+            >
+              <ArrowUpRight className="size-5" />
+            </span>
+          </div>
+        </div>
+        {wide && (
+          <div className="hidden lg:block">
+            <FlowDiagram flow={project.flow} />
+          </div>
+        )}
+      </article>
+    </motion.li>
+  );
+}
