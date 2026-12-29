@@ -124,7 +124,7 @@ export const projects: Project[] = [
       "Tested where it falls short: the cut was 25% on the hottest-feeling day, and typically 62% when the heat model’s numbers were off.",
     ],
     tags: ["JavaScript", "Climate", "Scheduling", "Offline app"],
-    liveUrl: null,
+    liveUrl: "https://pxjakh.github.io/shadebell/",
     repoUrl: "https://github.com/pxjakh/shadebell",
     devpostUrl: "https://devpost.com/software/shadebell-kmpf2o",
     videoUrl: "https://www.youtube.com/watch?v=ZuDR6mIn9MY",
