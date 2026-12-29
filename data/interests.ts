@@ -9,7 +9,7 @@ export const interests: Interest[] = [
   { label: "Pickleball", icon: "pickleball", size: "md" },
   { label: "Biking", icon: "biking", size: "sm" },
   { label: "Swimming", icon: "swimming", size: "md" },
-  { label: "Shoreline Fishing", icon: "fishing", size: "lg" },
+  { label: "Outdoor Hiking", icon: "hiking", size: "lg" },
   { label: "Video Games", icon: "games", size: "md" },
   { label: "Literature", icon: "literature", size: "md" },
 ];

@@ -88,7 +88,7 @@ export type InterestIcon =
   | "pickleball"
   | "biking"
   | "swimming"
-  | "fishing"
+  | "hiking"
   | "games"
   | "literature";
 

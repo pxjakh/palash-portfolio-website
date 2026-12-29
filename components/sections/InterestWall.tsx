@@ -12,8 +12,8 @@ import {
   BookOpen,
   Bot,
   CandlestickChart,
-  Fish,
   Gamepad2,
+  Mountain,
   Waves,
 } from "lucide-react";
 import {
@@ -40,7 +40,7 @@ const icons: Record<InterestIcon, ComponentType<{ className?: string }>> = {
   pickleball: PickleballIcon,
   biking: Bike,
   swimming: Waves,
-  fishing: Fish,
+  hiking: Mountain,
   games: Gamepad2,
   literature: BookOpen,
 };
