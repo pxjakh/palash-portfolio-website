@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { ExternalLink, Play, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useRef } from "react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { buttonGhost, buttonPrimary } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import type { Project } from "@/data/types";
 import { useOverlay } from "@/lib/hooks";
 import { projectMeta } from "@/lib/project-meta";
 import { FlowDiagram } from "./FlowDiagram";
+import { projectLinks } from "./project-links";
 
 const list: Variants = {
   hidden: {},
@@ -42,6 +43,7 @@ export function ProjectDrawer({
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   useOverlay(panelRef, onClose);
+  const links = projectLinks(project);
 
   return (
     <motion.div
@@ -117,48 +119,29 @@ export function ProjectDrawer({
             </ul>
           </motion.section>
           <motion.div variants={item} className="flex flex-wrap gap-3 pb-6">
-            {project.liveUrl && (
+            {links.map((link, index) => (
               <a
-                href={project.liveUrl}
+                key={link.label}
+                href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonPrimary}
+                className={index === 0 ? buttonPrimary : buttonGhost}
               >
-                Open live site
-                <ExternalLink aria-hidden className="size-4" />
+                {link.icon}
+                {link.label}
               </a>
-            )}
-            {project.videoUrl && (
+            ))}
+            {!project.repoUrl && (
               <a
-                href={project.videoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonGhost}
-              >
-                <Play aria-hidden className="size-4" />
-                Watch demo
-              </a>
-            )}
-            {project.devpostUrl && (
-              <a
-                href={project.devpostUrl}
+                href={profile.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonGhost}
               >
-                Devpost
-                <ExternalLink aria-hidden className="size-4" />
+                <GitHubIcon className="size-4" />
+                pxjakh on GitHub
               </a>
             )}
-            <a
-              href={project.repoUrl ?? profile.github.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonGhost}
-            >
-              <GitHubIcon className="size-4" />
-              {project.repoUrl ? "View code" : "pxjakh on GitHub"}
-            </a>
           </motion.div>
         </motion.div>
       </motion.div>

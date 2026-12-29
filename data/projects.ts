@@ -45,7 +45,7 @@ export const projects: Project[] = [
     title: "LastWatt",
     context: "HackOut! 2027",
     date: "Dec 2026",
-    status: "In progress",
+    status: "Submitted",
     categories: ["Web / Hackathons"],
     summary:
       "Decides who can safely rely on one shared battery during a power cut, and gives each person a yes with times or a clear no.",
@@ -61,14 +61,15 @@ export const projects: Project[] = [
       "Live failure drills break the system on purpose to show that it recovers.",
     ],
     outcomes: [
+      "Built with a teammate and running as a live demo.",
       "Met 89% of critical needs across 200 simulated nights. A first-come power strip met 27%.",
       "It still broke 14 critical promises, all on nights with worse weather than it had planned for.",
     ],
     tags: ["Python", "Optimization", "CP-SAT", "Energy"],
     liveUrl: "https://lastwatt.onrender.com",
     repoUrl: "https://github.com/pxjakh/lastwatt",
-    devpostUrl: null,
-    videoUrl: null,
+    devpostUrl: "https://devpost.com/software/lastwatt-fair-power-for-blackout-shelters",
+    videoUrl: "https://www.youtube.com/watch?v=X6m9hlqUvd4",
   },
   {
     id: "doppelneuron",
