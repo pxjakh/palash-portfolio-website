@@ -40,6 +40,11 @@ export const profile = {
       detail: "Anthropic, Dec 2026",
       url: null,
     },
+    {
+      name: "Claude Academy: Claude Code 101",
+      detail: "Anthropic, Dec 2026",
+      url: null,
+    },
   ] as Certification[],
   email: "palashjakhotia@gmail.com",
   github: { label: "github.com/pxjakh", url: "https://github.com/pxjakh" },
