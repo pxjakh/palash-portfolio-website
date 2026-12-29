@@ -3,10 +3,12 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, Moon, Search, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import { profile, sections } from "@/data/profile";
+import { profile, sections as allSections } from "@/data/profile";
 import type { SectionId } from "@/data/types";
 import { toggleTheme, useModifierKey, useTheme } from "@/lib/hooks";
 import { useSite } from "./Providers";
+
+const sections = allSections.filter((section) => !section.nested);
 
 const iconButton =
   "grid size-11 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-glass hover:text-ink";

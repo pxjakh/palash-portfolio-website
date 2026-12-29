@@ -44,6 +44,18 @@ export function Contact() {
               LinkedIn
             </a>
           </Magnetic>
+          {profile.devpost && (
+            <Magnetic>
+              <a
+                href={profile.devpost.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonGhost}
+              >
+                Devpost
+              </a>
+            </Magnetic>
+          )}
         </div>
       </Reveal>
     </section>

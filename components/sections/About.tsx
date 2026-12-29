@@ -1,34 +1,25 @@
-import { BadgeCheck } from "lucide-react";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
-import { MarketYears } from "./MarketYears";
+import { InterestWall } from "./InterestWall";
 
 const card = "glass flex flex-col p-6 md:p-8";
 const figure = "display text-6xl md:text-7xl";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="shell py-24 md:py-32">
-      <SectionHeading id="about-title" title="Markets first, then the code to study them" />
+    <section id="about" aria-labelledby="about-title" className="shell overflow-x-clip py-24 md:py-32">
+      <SectionHeading id="about-title" title="About me" />
       <div className="grid gap-4 md:grid-cols-6 md:gap-5">
-        <Reveal spotlight className={`${card} md:col-span-4`}>
-          <p className="max-w-[38ch] text-xl leading-snug font-medium text-pretty md:text-[1.75rem]">
+        <Reveal
+          spotlight
+          className={`${card} gap-x-14 gap-y-6 md:col-span-6 md:p-12 lg:flex-row lg:items-end`}
+        >
+          <p className="max-w-[27ch] text-2xl leading-[1.18] font-semibold tracking-tight text-pretty md:text-[2.75rem]">
             {profile.bio}
           </p>
-          <div className="mt-auto pt-10">
-            <MarketYears />
-          </div>
-        </Reveal>
-        <Reveal spotlight delay={0.06} className={`${card} md:col-span-2`}>
-          <p className={figure}>
-            <Counter from={0} to={20} suffix="+" />
-          </p>
-          <p className="mt-auto pt-8">
-            <span className="font-semibold">Companies independently analyzed</span>
-            <span className="mt-1 block text-muted">ROIC–WACC spreads and CROCI</span>
-          </p>
+          <p className="max-w-prose text-lg text-pretty text-muted lg:max-w-sm">{profile.story}</p>
         </Reveal>
         <Reveal
           spotlight
@@ -53,28 +44,22 @@ export function About() {
           </p>
         </Reveal>
         <Reveal spotlight delay={0.12} className={`${card} md:col-span-2`}>
-          <p className="display flex items-center gap-3 text-4xl md:text-5xl">
-            <BadgeCheck aria-hidden className="size-11 text-teal" strokeWidth={1.75} />
-            MOS
+          <p className={figure}>
+            <span className="text-[0.55em]">Top </span>
+            <Counter from={200} to={10} />
           </p>
           <p className="mt-auto pt-8">
-            <span className="font-semibold">Microsoft Office Specialist certified</span>
-            <span className="mt-1 block text-muted">
-              PowerPoint Associate, Microsoft 365 Apps
-            </span>
+            <span className="font-semibold">Of 200 teams in Take AIM</span>
+            <span className="mt-1 block text-muted">Georgia Tech and INFORMS</span>
           </p>
         </Reveal>
-        <Reveal
-          spotlight
-          className={`${card} gap-x-10 gap-y-4 md:col-span-6 md:flex-row md:items-center`}
-        >
-          <h3 className="shrink-0 font-semibold">Pathways at South Forsyth</h3>
-          <ul className="flex flex-wrap gap-x-10 gap-y-2 text-xl md:ml-auto md:text-2xl">
-            {profile.pathways.map((pathway) => (
-              <li key={pathway}>{pathway}</li>
-            ))}
-          </ul>
+      </div>
+      <div id="interests" className="pt-16 md:pt-20">
+        <Reveal>
+          <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">Off the clock</h3>
+          <p className="mt-1 mb-8 text-muted">Pick one up and throw it.</p>
         </Reveal>
+        <InterestWall />
       </div>
     </section>
   );

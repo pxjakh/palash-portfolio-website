@@ -1,13 +1,14 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink, Play, X } from "lucide-react";
 import { useRef } from "react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { buttonGhost, buttonPrimary } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import type { Project } from "@/data/types";
 import { useOverlay } from "@/lib/hooks";
+import { projectMeta } from "@/lib/project-meta";
 import { FlowDiagram } from "./FlowDiagram";
 
 const list: Variants = {
@@ -67,8 +68,7 @@ export function ProjectDrawer({
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-bg px-6 py-3 md:px-10">
           <p className="text-sm text-muted">
-            {project.context}
-            {project.date && `, ${project.date}`}
+            {projectMeta(project)}
           </p>
           <button
             type="button"
@@ -128,6 +128,28 @@ export function ProjectDrawer({
                 <ExternalLink aria-hidden className="size-4" />
               </a>
             )}
+            {project.videoUrl && (
+              <a
+                href={project.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonGhost}
+              >
+                <Play aria-hidden className="size-4" />
+                Watch demo
+              </a>
+            )}
+            {project.devpostUrl && (
+              <a
+                href={project.devpostUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonGhost}
+              >
+                Devpost
+                <ExternalLink aria-hidden className="size-4" />
+              </a>
+            )}
             <a
               href={project.repoUrl ?? profile.github.url}
               target="_blank"
@@ -135,9 +157,7 @@ export function ProjectDrawer({
               className={buttonGhost}
             >
               <GitHubIcon className="size-4" />
-              {project.repoUrl && project.repoUrl !== profile.github.url
-                ? "View code"
-                : "pxjakh on GitHub"}
+              {project.repoUrl ? "View code" : "pxjakh on GitHub"}
             </a>
           </motion.div>
         </motion.div>

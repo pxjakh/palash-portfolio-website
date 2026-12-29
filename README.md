@@ -21,16 +21,21 @@ All copy lives in `data/`. Components never need to change for a content update.
 
 | File | What it holds |
 | --- | --- |
-| `data/profile.ts` | Name, school, bio, roles, email, GitHub, LinkedIn |
+| `data/profile.ts` | Name, school, bio, certifications, email, GitHub, LinkedIn, Devpost |
 | `data/projects.ts` | Projects, categories, architecture, outcomes, links |
-| `data/experience.ts` | Leadership, competitions, honors, clubs |
-| `data/writing.ts` | Featured article and equity research |
+| `data/cybersmart.ts` | CyberSmart Youth and its practice messages |
+| `data/extracurriculars.ts` | Competitions, FBLA, debate, Scouts, volunteering, clubs |
+| `data/awards.ts` | Awards |
+| `data/school.ts` | Pathways and coursework |
+| `data/skills.ts` | Skills and the work that shows each one |
+| `data/writing.ts` | Featured article |
 | `data/interests.ts` | Interest wall |
 
 Links that are not public yet are set to `null`. Replace `null` with a URL and the button appears:
 
-- `liveUrl` and `repoUrl` on each project
-- `url` on the featured article
+- `liveUrl`, `repoUrl`, `devpostUrl`, and `videoUrl` on each project
+- `link` on each award and extracurricular, for write-ups and certificates
+- `devpost` in `data/profile.ts`
 
 ## How it is built
 
@@ -38,7 +43,7 @@ Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion, React Three Fi
 
 - `components/hero`: the hero surface. It uses WebGL on capable desktops and an SVG version on phones, low-power devices, and for visitors who prefer reduced motion.
 - `components/layout`: header, footer, and the command palette (`Cmd+K` or `Ctrl+K`).
-- `components/projects`, `components/experience`, `components/writing`, `components/sections`: one folder per part of the page.
+- `components/projects`, `components/cybersmart`, `components/writing`, `components/skills`, `components/journey`, `components/sections`: one folder per part of the page.
 - `lib/compute-market.ts`: the simplified model behind the ghost compute charts. Its numbers are illustrative, not market data.
 
 © 2026 Palash Jakhotia

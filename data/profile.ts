@@ -15,22 +15,48 @@ export const profile = {
     "Full-Stack Builder",
     "Economics Research",
   ],
-  bio: "I’m a 10th-grade student building rigorous, reproducible financial tools and software systems. I’ve tracked the stock market since 5th grade.",
-  pathways: ["Advanced Business", "Advanced Accounting", "Computer Science"],
+  bio: "I’m a 10th-grade student building rigorous, reproducible financial tools and software systems.",
+  story:
+    "I founded CyberSmart Youth, write about finance for The YEL Journal, and compete in economics, debate, and FBLA. I’m also working toward Eagle Scout with Troop 415.",
+  certifications: [
+    {
+      name: "OpenAI Academy: Apply AI at Work",
+      detail:
+        "Pathway completed: AI Foundations, Applied AI Foundations, Agents and Workflows",
+    },
+    {
+      name: "AI Skills Passport",
+      detail: "EY and Microsoft",
+    },
+    {
+      name: "Microsoft Office Specialist",
+      detail: "PowerPoint Associate, Microsoft 365 Apps",
+    },
+  ],
   email: "palashjakhotia@gmail.com",
   github: { label: "github.com/pxjakh", url: "https://github.com/pxjakh" },
   linkedin: {
     label: "linkedin.com/in/palashjakhotia",
     url: "https://www.linkedin.com/in/palashjakhotia/",
   },
-} as const;
+  /** Set to the profile URL and Devpost appears in Contact and the command palette. */
+  devpost: null as { label: string; url: string } | null,
+};
 
-export const sections: { id: SectionId; label: string }[] = [
+/** `nested` parts sit inside another section, so only the command palette lists them. */
+export const sections: { id: SectionId; label: string; nested?: true }[] = [
   { id: "top", label: "Home" },
   { id: "about", label: "About" },
+  { id: "interests", label: "Interests", nested: true },
   { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "writing", label: "Writing" },
-  { id: "interests", label: "Interests" },
+  { id: "cybersmart", label: "CyberSmart Youth", nested: true },
+  { id: "hackathons", label: "Hackathons", nested: true },
+  { id: "research", label: "Research" },
+  { id: "skills", label: "Skills" },
+  { id: "certifications", label: "Certifications", nested: true },
+  { id: "journey", label: "Journey" },
+  { id: "school", label: "School", nested: true },
+  { id: "extracurriculars", label: "Extracurriculars", nested: true },
+  { id: "awards", label: "Awards", nested: true },
   { id: "contact", label: "Contact" },
 ];

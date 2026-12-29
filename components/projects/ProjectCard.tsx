@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useSite } from "@/components/layout/Providers";
 import { trackSpotlight } from "@/components/ui/spotlight";
 import type { Project } from "@/data/types";
+import { projectMeta } from "@/lib/project-meta";
 import { FlowDiagram } from "./FlowDiagram";
 
 export function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
@@ -26,10 +27,9 @@ export function ProjectCard({ project, wide }: { project: Project; wide: boolean
       >
         <div className="flex h-full flex-col">
           <p className="text-sm text-muted">
-            {project.context}
-            {project.date && `, ${project.date}`}
+            {projectMeta(project)}
           </p>
-          <h3
+          <h4
             className={`mt-3 font-semibold tracking-tight text-balance ${
               wide ? "text-3xl md:text-5xl" : "text-2xl md:text-[1.75rem]"
             } leading-[1.12]`}
@@ -42,7 +42,7 @@ export function ProjectCard({ project, wide }: { project: Project; wide: boolean
             >
               {project.title}
             </button>
-          </h3>
+          </h4>
           {project.subtitle && (
             <p className="mt-1 text-lg text-copper-ink">{project.subtitle}</p>
           )}

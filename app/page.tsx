@@ -1,11 +1,11 @@
+import { Hero } from "@/components/hero/Hero";
+import { Journey } from "@/components/journey/Journey";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Hero } from "@/components/hero/Hero";
+import { Projects } from "@/components/projects/Projects";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
-import { Experience } from "@/components/experience/Experience";
-import { Interests } from "@/components/sections/Interests";
-import { Projects } from "@/components/projects/Projects";
+import { Skills } from "@/components/skills/Skills";
 import { Writing } from "@/components/writing/Writing";
 
 export default function Home() {
@@ -22,9 +22,9 @@ export default function Home() {
         <Hero />
         <About />
         <Projects />
-        <Experience />
         <Writing />
-        <Interests />
+        <Skills />
+        <Journey />
         <Contact />
       </main>
       <SiteFooter />

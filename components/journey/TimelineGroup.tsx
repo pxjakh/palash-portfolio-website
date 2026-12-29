@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Handshake,
   LineChart,
   Mic,
@@ -37,7 +38,7 @@ function EntryCard({
 }) {
   return (
     <div className="glass spotlight" onPointerMove={trackSpotlight}>
-      <h4>
+      <h5>
         <button
           type="button"
           aria-expanded={open}
@@ -58,7 +59,7 @@ function EntryCard({
             }`}
           />
         </button>
-      </h4>
+      </h5>
       <div id={id} className="collapse-panel" data-open={open}>
         <div>
           <div className="px-5 pb-5">
@@ -71,6 +72,17 @@ function EntryCard({
                   </li>
                 ))}
               </ul>
+            )}
+            {entry.link && (
+              <a
+                href={entry.link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-8 items-center gap-1 font-medium text-copper-ink underline decoration-1 underline-offset-4 hover:decoration-2"
+              >
+                {entry.link.label}
+                <ArrowUpRight aria-hidden className="size-4" />
+              </a>
             )}
           </div>
         </div>
@@ -102,9 +114,9 @@ export function TimelineGroup({
         <Icon className="size-5" strokeWidth={1.75} />
       </motion.span>
       <Reveal className="md:sticky md:top-28 md:self-start md:text-right">
-        <h3 className="pt-1 text-2xl leading-tight font-semibold tracking-tight">
+        <h4 className="pt-1 text-2xl leading-tight font-semibold tracking-tight">
           {group.title}
-        </h3>
+        </h4>
         <p className="mt-2 text-muted">{group.summary}</p>
       </Reveal>
       <div className="space-y-3">

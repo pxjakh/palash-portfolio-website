@@ -48,7 +48,7 @@ export function Hero() {
             </a>
           </Magnetic>
           <Magnetic>
-            <a href="#writing" className={buttonGhost}>
+            <a href="#research" className={buttonGhost}>
               Read Research
             </a>
           </Magnetic>

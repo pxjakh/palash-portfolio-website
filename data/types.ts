@@ -1,10 +1,17 @@
 export type SectionId =
   | "top"
   | "about"
-  | "projects"
-  | "experience"
-  | "writing"
   | "interests"
+  | "projects"
+  | "cybersmart"
+  | "hackathons"
+  | "research"
+  | "skills"
+  | "certifications"
+  | "journey"
+  | "school"
+  | "extracurriculars"
+  | "awards"
   | "contact";
 
 export type ProjectCategory = "AI & Fintech" | "Web / Hackathons" | "Research";
@@ -17,10 +24,12 @@ export interface ProjectFlow {
 
 export interface Project {
   id: string;
+  kind: "hackathon" | "concept";
   title: string;
   subtitle?: string;
   context: string;
   date: string | null;
+  status?: "In progress";
   categories: ProjectCategory[];
   summary: string;
   flow: ProjectFlow;
@@ -29,9 +38,11 @@ export interface Project {
   /** What came out of it. */
   outcomes: string[];
   tags: string[];
-  /** Leave null until there is a link. The button only appears when it is set. */
+  /** Links stay null until they exist. Each button only appears when its link is set. */
   liveUrl: string | null;
   repoUrl: string | null;
+  devpostUrl: string | null;
+  videoUrl: string | null;
 }
 
 export interface ExperienceEntry {
@@ -39,6 +50,8 @@ export interface ExperienceEntry {
   meta?: string;
   detail: string;
   points?: string[];
+  /** A write-up, certificate, or official page. Null means one is on the way. */
+  link?: { label: string; url: string } | null;
 }
 
 export type ExperienceIcon =
