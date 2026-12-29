@@ -6,8 +6,8 @@ export interface Course {
 export const school = {
   name: "South Forsyth High School",
   description:
-    "I’m a sophomore in Cumming, Georgia, following three career pathways and building most of my schedule around economics, business, and computing.",
-  pathways: ["Advanced Business", "Advanced Accounting", "Computer Science"],
+    "I’m a sophomore in Cumming, Georgia, following two career pathways and building most of my schedule around economics, business, and computing.",
+  pathways: ["Advanced Accounting", "Computer Science"],
   coursework: [
     {
       title: "This year",
