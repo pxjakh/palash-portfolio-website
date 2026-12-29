@@ -62,6 +62,7 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "Met 89% of critical needs across 200 simulated nights. A first-come power strip met 27%.",
+      "It still broke 14 critical promises, all on nights with worse weather than it had planned for.",
     ],
     tags: ["Python", "Optimization", "CP-SAT", "Energy"],
     liveUrl: "https://lastwatt.onrender.com",
@@ -91,6 +92,7 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "A gentle potassium nudge raised forecast accuracy (AUC) from 0.82 to 0.90 on held-out neurons.",
+      "The gain held on a second, separately generated set, from 0.75 to 0.88.",
       "All results come from simulated neurons, not animal or human data.",
     ],
     tags: ["JavaScript", "Computational neuroscience", "Simulation"],
@@ -117,10 +119,11 @@ export const projects: Project[] = [
     architecture: [
       "Estimates how hot each room feels through the day from its roof, airflow, shade, and number of students.",
       "Replans the timetable around the hottest rooms and hours.",
+      "Gives a reason for every move and prints the new day for the noticeboard.",
       "Works offline with no outside services.",
     ],
     outcomes: [
-      "In a simulated city school using real Dhaka weather, cut student hours in dangerous heat by 80% while keeping every lesson hour.",
+      "In a simulated city school using real Dhaka weather, cut student hours in dangerous heat by 80% while keeping every lesson hour. Cutting the day short kept only half of them.",
       "Tested where it falls short: the cut was 25% on the hottest-feeling day, and typically 62% when the heat model’s numbers were off.",
     ],
     tags: ["JavaScript", "Climate", "Scheduling", "Offline app"],
@@ -139,19 +142,21 @@ export const projects: Project[] = [
     status: "Submitted",
     categories: ["Web / Hackathons"],
     summary:
-      "Optimizes energy distribution and resource allocation on an isolated island.",
+      "Predicts which island households will run short as a storm builds, then matches them with neighbors who have a surplus.",
     flow: {
       inputs: ["Water", "Food", "Solar power", "Battery reserves"],
       core: "OneIsland",
       outputs: ["Shortages predicted", "Surplus matched to need"],
     },
     architecture: [
-      "Tracks water, food, solar power, and battery reserves across island communities.",
-      "Predicts shortages before a storm hits, with live storm tracking.",
-      "Matches surplus to need, protecting critical medical needs first.",
+      "Forecasts how many hours of water, food, and power each household has left, using live weather for Port Vila, Vanuatu.",
+      "Ranks shortages with fixed rules anyone can check, putting life-saving medical equipment first.",
+      "Matches each shortage to the nearest surplus without draining the household that shares.",
+      "Flags anyone the island can’t help, so they can get outside aid.",
     ],
     outcomes: [
-      "Built with a teammate and deployed on Vercel, with a live demo for Vanuatu.",
+      "Built with a teammate, with a live demo across five real Vanuatu locations.",
+      "The demo uses sample households, and it hasn’t been tested in a real cyclone.",
     ],
     tags: ["JavaScript", "Supabase", "Optimization", "Energy"],
     liveUrl: "https://one-island.vercel.app",
