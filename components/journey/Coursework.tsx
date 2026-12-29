@@ -16,7 +16,7 @@ export function Coursework() {
         onClick={() => setOpen(!open)}
         className={buttonGhost}
       >
-        Coursework
+        Relevant Coursework
         <Plus
           aria-hidden
           className={`size-4 transition-transform duration-300 ${open ? "rotate-45" : ""}`}
