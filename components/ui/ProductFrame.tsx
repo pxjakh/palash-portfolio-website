@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, LoaderCircle, Maximize2, Play } from "lucide-react";
+import { BookOpen, ExternalLink, LoaderCircle, Maximize2, Play } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { buttonPrimary } from "@/components/ui/button";
@@ -9,6 +9,12 @@ import { BrowserBar } from "./BrowserBar";
 
 const iconButton =
   "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:text-copper-ink";
+
+const labels = {
+  app: { start: "Try it here", link: "Open live demo", title: "live demo" },
+  video: { start: "Play the video demo", link: "Open live demo", title: "video demo" },
+  article: { start: "Read it here", link: "Read the article", title: "full article" },
+} as const;
 
 /** How long to wait before suggesting the real site instead. */
 const SLOW_AFTER_MS = 10_000;
@@ -32,7 +38,10 @@ export function ProductFrame({
   const [state, setState] = useState<"idle" | "loading" | "slow" | "ready">("idle");
   const boxRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const text = labels[preview.embed.kind];
   const isVideo = preview.embed.kind === "video";
+  const isArticle = preview.embed.kind === "article";
+  const StartIcon = isArticle ? BookOpen : Play;
   const open = state !== "idle";
 
   useEffect(() => {
@@ -88,7 +97,7 @@ export function ProductFrame({
           <iframe
             ref={frameRef}
             src={preview.embed.src}
-            title={isVideo ? `${name} video demo` : `${name} live demo`}
+            title={`${name} ${text.title}`}
             onLoad={() => setState("ready")}
             className={`absolute inset-0 size-full bg-white ${state === "ready" ? "" : "opacity-0"}`}
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
@@ -97,14 +106,14 @@ export function ProductFrame({
           />
         )}
         {!open && (
-          <div className="absolute inset-0 grid place-items-center bg-black/35">
+          <div className={`absolute inset-0 grid justify-items-center bg-black/35 ${isArticle ? "items-end pb-6" : "items-center"}`}>
             <button
               type="button"
               onClick={() => setState("loading")}
               className={`${buttonPrimary} ${isVideo ? "" : "max-md:hidden"}`}
             >
-              <Play aria-hidden className="size-4" />
-              {isVideo ? "Play the video demo" : "Try it here"}
+              <StartIcon aria-hidden className="size-4" />
+              {text.start}
             </button>
             {!isVideo && (
               <a
@@ -113,7 +122,7 @@ export function ProductFrame({
                 rel="noopener noreferrer"
                 className={`${buttonPrimary} md:hidden`}
               >
-                Open live demo
+                {text.link}
                 <ExternalLink aria-hidden className="size-4" />
               </a>
             )}
@@ -136,7 +145,7 @@ export function ProductFrame({
               <p>{state === "slow" ? `${name} is taking a while to load.` : `Loading ${name}`}</p>
               {state === "slow" && (
                 <a href={url} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
-                  Open live demo
+                  {text.link}
                   <ExternalLink aria-hidden className="size-4" />
                 </a>
               )}

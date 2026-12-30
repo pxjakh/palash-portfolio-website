@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Reenie_Beanie } from "next/font/google";
 import { Providers } from "@/components/layout/Providers";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
@@ -10,6 +10,14 @@ const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
   display: "swap",
+});
+
+const hand = Reenie_Beanie({
+  variable: "--font-reenie",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 const description =
@@ -59,7 +67,7 @@ export default function RootLayout({
       data-theme="dark"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${archivo.variable} antialiased`}
+      className={`${archivo.variable} ${hand.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

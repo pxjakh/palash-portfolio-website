@@ -3,6 +3,7 @@
 import { useInView, type MotionValue } from "framer-motion";
 import dynamic from "next/dynamic";
 import { useRef, useState, useSyncExternalStore } from "react";
+import { MarginNote } from "@/components/ui/MarginNote";
 import { useTheme } from "@/lib/hooks";
 import { surfaceLines } from "@/lib/surface";
 
@@ -41,44 +42,54 @@ export function HeroBackdrop({ progress }: { progress: MotionValue<number> }) {
   const live = capable && !tooSlow;
 
   return (
-    <div
-      ref={ref}
-      aria-hidden
-      className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_45%,rgb(0_0_0/0.28)_78%,transparent)]"
-    >
-      <svg
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMin slice"
-        className={`absolute inset-0 size-full transition-opacity duration-700 ${
-          live && ready ? "opacity-0" : "opacity-100"
-        }`}
+    <>
+      {live && ready && (
+        <MarginNote
+          arrow="left"
+          className="note-in absolute top-[38%] right-[max(4vw,2rem)] hidden xl:flex"
+        >
+          this follows your cursor
+        </MarginNote>
+      )}
+      <div
+        ref={ref}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_45%,rgb(0_0_0/0.28)_78%,transparent)]"
       >
-        {lines.map((line) => (
-          <path
-            key={line.d}
-            d={line.d}
-            fill="none"
-            stroke={line.warm ? "var(--copper)" : "var(--teal)"}
-            strokeOpacity={line.opacity}
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
-      {live && (
-        <div
-          className={`absolute inset-0 transition-opacity duration-700 ${
-            ready ? "opacity-100" : "opacity-0"
+        <svg
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMin slice"
+          className={`absolute inset-0 size-full transition-opacity duration-700 ${
+            live && ready ? "opacity-0" : "opacity-100"
           }`}
         >
-          <SurfaceScene
-            theme={theme}
-            active={inView}
-            progress={progress}
-            onReady={() => setReady(true)}
-            onTooSlow={() => setTooSlow(true)}
-          />
-        </div>
-      )}
-    </div>
+          {lines.map((line) => (
+            <path
+              key={line.d}
+              d={line.d}
+              fill="none"
+              stroke={line.warm ? "var(--copper)" : "var(--teal)"}
+              strokeOpacity={line.opacity}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        {live && (
+          <div
+            className={`absolute inset-0 transition-opacity duration-700 ${
+              ready ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <SurfaceScene
+              theme={theme}
+              active={inView}
+              progress={progress}
+              onReady={() => setReady(true)}
+              onTooSlow={() => setTooSlow(true)}
+            />
+          </div>
+        )}
+      </div>
+    </>
   );
 }

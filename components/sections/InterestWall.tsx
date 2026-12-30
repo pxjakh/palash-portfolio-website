@@ -3,6 +3,7 @@
 import {
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useSpring,
   useTransform,
   type MotionValue,
@@ -28,6 +29,7 @@ import {
   SoccerIcon,
   TennisIcon,
 } from "@/components/ui/BallIcons";
+import { playSound } from "@/lib/sound";
 import { interests } from "@/data/interests";
 import type { Interest, InterestIcon } from "@/data/types";
 
@@ -80,6 +82,17 @@ function Pill({
   const spring = { stiffness: 140, damping: 13 };
   const x = useSpring(useTransform(push("x")), spring);
   const y = useSpring(useTransform(push("y")), spring);
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  const returning = useRef(false);
+  // The pill springs home after a throw. It has landed once it is back over its spot.
+  const checkLanding = () => {
+    if (!returning.current || Math.hypot(dragX.get(), dragY.get()) > 6) return;
+    returning.current = false;
+    playSound("land");
+  };
+  useMotionValueEvent(dragX, "change", checkLanding);
+  useMotionValueEvent(dragY, "change", checkLanding);
   const Icon = icons[interest.icon];
   const bob: CSSProperties & Record<"--bob", string> = {
     "--bob": `${4.5 + (index % 4) * 0.9}s`,
@@ -92,6 +105,14 @@ function Pill({
         <div className="bob" style={bob}>
           <motion.div
             drag
+            style={{ x: dragX, y: dragY }}
+            onDragStart={() => {
+              returning.current = false;
+              playSound("lift");
+            }}
+            onDragEnd={() => {
+              returning.current = true;
+            }}
             dragSnapToOrigin
             dragElastic={0.6}
             dragTransition={{ bounceStiffness: 180, bounceDamping: 11 }}

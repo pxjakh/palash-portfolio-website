@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { buttonGhost, buttonPrimary } from "@/components/ui/button";
+import { playSound } from "@/lib/sound";
 import { scamMessages } from "@/data/cybersmart";
 
 /** A short round of the "Real or a trick?" game from CyberSmart Youth. */
@@ -20,6 +21,7 @@ export function ScamGame() {
 
   const answer = (saidTrick: boolean) => {
     setGuess(saidTrick);
+    playSound(saidTrick === message.isTrick ? "right" : "wrong");
     if (saidTrick === message.isTrick) setScore((value) => value + 1);
   };
 
@@ -80,10 +82,10 @@ export function ScamGame() {
           </button>
         ) : (
           <>
-            <button type="button" onClick={() => answer(true)} className={buttonPrimary}>
+            <button type="button" data-silent onClick={() => answer(true)} className={buttonPrimary}>
               It’s a trick
             </button>
-            <button type="button" onClick={() => answer(false)} className={buttonGhost}>
+            <button type="button" data-silent onClick={() => answer(false)} className={buttonGhost}>
               Looks real
             </button>
           </>

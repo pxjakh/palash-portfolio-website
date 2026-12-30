@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { profile, sections as allSections } from "@/data/profile";
 import type { SectionId } from "@/data/types";
 import { toggleTheme, useModifierKey, useTheme } from "@/lib/hooks";
+import { SoundToggle } from "./SoundToggle";
 import { useSite } from "./Providers";
 
 const sections = allSections.filter((section) => !section.nested);
@@ -83,6 +84,7 @@ export function SiteHeader() {
             <Search aria-hidden className="size-4" />
             <kbd className="font-sans whitespace-nowrap">{shortcut}</kbd>
           </button>
+          <SoundToggle className={`${iconButton} lg:hidden`} />
           <button
             type="button"
             onClick={toggleTheme}
@@ -105,6 +107,7 @@ export function SiteHeader() {
           </button>
         </div>
       </header>
+      <SoundToggle className="glass-float fixed right-4 bottom-4 z-20 hidden size-11 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:border-copper hover:text-ink lg:grid" />
     </>
   );
 }

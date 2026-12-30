@@ -35,8 +35,8 @@ export interface ProjectFlow {
 export interface ProductPreview {
   image: string;
   alt: string;
-  /** "app" runs the real site in the frame. Use "video" when the site can't be embedded. */
-  embed: { kind: "app" | "video"; src: string };
+  /** "app" runs the real site in the frame. Use "video" when the site can't be embedded, and "article" for a page to read. */
+  embed: { kind: "app" | "video" | "article"; src: string };
 }
 
 export interface Project {

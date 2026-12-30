@@ -49,7 +49,7 @@ export function Extracurriculars() {
           style={{ scaleY }}
           className="absolute top-2 bottom-0 left-5 -ml-px w-[3px] origin-top rounded-full bg-copper md:left-[17.5rem]"
         />
-        <ol className="space-y-14 md:space-y-20">
+        <ol className="focus-list space-y-14 md:space-y-20">
           {extracurriculars.map((group) => (
             <TimelineGroup
               key={group.id}

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { buttonPrimary } from "@/components/ui/button";
+import { MarginNote } from "@/components/ui/MarginNote";
 import { ProductFrame } from "@/components/ui/ProductFrame";
 import { Reveal } from "@/components/ui/Reveal";
 import { cybersmart } from "@/data/cybersmart";
@@ -12,7 +13,7 @@ export function CyberSmart() {
       aria-labelledby="cybersmart-title"
       className="border-y border-line bg-raised"
     >
-      <div className="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+      <div className="shell grid grid-cols-1 gap-10 py-20 md:py-28 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
         <Reveal>
           <p className="text-lg text-copper-ink">
             {cybersmart.role}, {cybersmart.name}
@@ -41,6 +42,9 @@ export function CyberSmart() {
           </a>
         </Reveal>
         <Reveal delay={0.08}>
+          <MarginNote arrow="down" className="mb-3 ml-6">
+            can you spot the trick?
+          </MarginNote>
           <ScamGame />
         </Reveal>
         <Reveal className="lg:col-span-2">

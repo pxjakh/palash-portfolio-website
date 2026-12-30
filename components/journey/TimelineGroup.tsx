@@ -37,7 +37,7 @@ function EntryCard({
   onToggle: () => void;
 }) {
   return (
-    <div className="glass spotlight" onPointerMove={trackSpotlight}>
+    <div className="focus-item glass spotlight" onPointerMove={trackSpotlight}>
       <h5>
         <button
           type="button"

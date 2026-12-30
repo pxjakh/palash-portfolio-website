@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { playSound } from "@/lib/sound";
 import { projects } from "@/data/projects";
 import { CommandPalette } from "./CommandPalette";
 import { ProjectDrawer } from "@/components/projects/ProjectDrawer";
@@ -52,6 +53,16 @@ export function Providers({ children }: { children: ReactNode }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const control = target?.closest("a, button");
+      if (control && !control.closest("[data-silent]")) playSound("tick");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   const project =

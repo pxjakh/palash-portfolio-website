@@ -8,9 +8,9 @@ export function Certifications() {
       <h3 id="certifications" className="scroll-mt-28 text-2xl font-semibold tracking-tight">
         Certifications
       </h3>
-      <ul className="mt-5 grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
+      <ul className="focus-list mt-5 grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
         {profile.certifications.map((item) => (
-          <li key={item.name} className="glass flex gap-4 p-5 lg:flex-col lg:p-6">
+          <li key={item.name} className="focus-item glass flex gap-4 p-5 lg:flex-col lg:p-6">
             <BadgeCheck aria-hidden className="size-7 shrink-0 text-teal" strokeWidth={1.75} />
             <div>
               <p className="text-lg text-balance leading-snug font-semibold">{item.name}</p>

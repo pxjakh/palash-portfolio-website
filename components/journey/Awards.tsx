@@ -4,9 +4,9 @@ import { awards } from "@/data/awards";
 
 export function Awards() {
   return (
-    <ol className="border-t border-line">
+    <ol className="focus-list border-t border-line">
       {awards.map((award) => (
-        <li key={award.title} className="border-b border-line">
+        <li key={award.title} className="focus-item border-b border-line">
           <Reveal className="grid gap-x-10 gap-y-2 py-7 md:grid-cols-[13rem_minmax(0,1fr)_auto] md:items-baseline md:py-9">
             <p className="display text-4xl text-copper-ink md:text-5xl">{award.place}</p>
             <div>

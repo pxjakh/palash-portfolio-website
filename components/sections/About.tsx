@@ -1,4 +1,5 @@
 import { Counter } from "@/components/ui/Counter";
+import { MarginNote } from "@/components/ui/MarginNote";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
@@ -57,7 +58,9 @@ export function About() {
       <div id="interests" className="pt-16 md:pt-20">
         <Reveal>
           <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">Off the clock</h3>
-          <p className="mt-1 mb-8 text-muted">Pick one up and throw it.</p>
+          <MarginNote arrow="down" className="mt-2 mb-7 ml-4">
+            pick one up and throw it
+          </MarginNote>
         </Reveal>
         <InterestWall />
       </div>

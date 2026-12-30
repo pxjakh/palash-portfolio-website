@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { CyberSmart } from "@/components/cybersmart/CyberSmart";
+import { MarginNote } from "@/components/ui/MarginNote";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projectFilters, projects } from "@/data/projects";
 import { ProjectCard } from "./ProjectCard";
@@ -10,8 +11,8 @@ import { ProjectCard } from "./ProjectCard";
 type Filter = (typeof projectFilters)[number];
 
 const groups = [
-  { kind: "hackathon", title: "Hackathons" },
-  { kind: "concept", title: "Concepts" },
+  { kind: "hackathon", title: "Hackathons", note: "open one to see it run" },
+  { kind: "concept", title: "Concepts", note: null },
 ] as const;
 
 export function Projects() {
@@ -37,9 +38,7 @@ export function Projects() {
                 aria-pressed={selected}
                 onClick={() => setFilter(option)}
                 className={`relative min-h-11 cursor-pointer rounded-full border border-line px-4.5 text-[0.9375rem] transition-colors ${
-                  selected
-                    ? "text-on-copper"
-                    : "text-muted hover:border-copper hover:text-ink"
+                  selected ? "text-on-copper" : "text-muted hover:border-copper hover:text-ink"
                 }`}
               >
                 {selected && (
@@ -61,7 +60,10 @@ export function Projects() {
           const lastIsAlone = items.length % 2 === 0;
           return (
             <motion.div key={group.kind} layout="position" className="mt-10 md:mt-12">
-              <h3 className="display mb-6 text-3xl md:text-[2.5rem]">{group.title}</h3>
+              <div className="mb-6 flex flex-wrap items-end gap-x-8 gap-y-2">
+                <h3 className="display text-3xl md:text-[2.5rem]">{group.title}</h3>
+                {group.note && <MarginNote arrow="down">{group.note}</MarginNote>}
+              </div>
               <motion.ul layout className="relative grid gap-4 md:grid-cols-2 md:gap-5">
                 <AnimatePresence mode="popLayout" initial={false}>
                   {items.map((project, index) => (
