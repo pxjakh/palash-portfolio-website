@@ -4,6 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import { X } from "lucide-react";
 import { useRef } from "react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { ProductFrame } from "@/components/ui/ProductFrame";
 import { buttonGhost, buttonPrimary } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import type { Project } from "@/data/types";
@@ -62,7 +63,7 @@ export function ProjectDrawer({
         aria-modal="true"
         aria-labelledby="drawer-title"
         tabIndex={-1}
-        className="h-full w-full max-w-2xl overflow-y-auto overscroll-contain border-l border-line bg-bg outline-none"
+        className="h-full w-full max-w-4xl overflow-y-auto overscroll-contain border-l border-line bg-bg outline-none"
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
@@ -97,6 +98,16 @@ export function ProjectDrawer({
             )}
             <p className="mt-4 text-lg text-muted">{project.summary}</p>
           </motion.div>
+          {project.preview && project.liveUrl && (
+            <motion.div variants={item}>
+              <ProductFrame
+                name={project.title}
+                url={project.liveUrl}
+                preview={project.preview}
+                sizes="(min-width: 896px) 816px, 100vw"
+              />
+            </motion.div>
+          )}
           <motion.div variants={item} className="glass p-4 md:p-6">
             <FlowDiagram flow={project.flow} />
           </motion.div>

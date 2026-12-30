@@ -38,6 +38,11 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/pxjakh/honestodds",
     devpostUrl: "https://devpost.com/software/honestodds",
     videoUrl: "https://www.youtube.com/watch?v=FfbLzeYAOEg",
+    preview: {
+      image: "/previews/honestodds.webp",
+      alt: "HonestOdds showing a 13% chance of falling short of a savings goal",
+      embed: { kind: "app", src: "https://pxjakh.github.io/honestodds/" },
+    },
   },
   {
     id: "allheard",
@@ -69,6 +74,11 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/pxjakh/AllHeard",
     devpostUrl: "https://devpost.com/software/allheard",
     videoUrl: "https://www.youtube.com/watch?v=It4U05OgELI",
+    preview: {
+      image: "/previews/allheard.webp",
+      alt: "AllHeard explaining a swap from basil pesto to cashew pesto in three steps",
+      embed: { kind: "app", src: "https://pxjakh.github.io/AllHeard/" },
+    },
   },
   {
     id: "lastwatt",
@@ -101,6 +111,11 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/pxjakh/lastwatt",
     devpostUrl: "https://devpost.com/software/lastwatt-fair-power-for-blackout-shelters",
     videoUrl: "https://www.youtube.com/watch?v=X6m9hlqUvd4",
+    preview: {
+      image: "/previews/lastwatt.webp",
+      alt: "LastWatt with a checked overnight battery plan that powers 9 of 11 people",
+      embed: { kind: "video", src: "https://www.youtube-nocookie.com/embed/X6m9hlqUvd4?autoplay=1&rel=0" },
+    },
   },
   {
     id: "doppelneuron",
@@ -132,6 +147,11 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/pxjakh/doppelneuron",
     devpostUrl: "https://devpost.com/software/doppelneuron-same-rhythm-different-breaking-point",
     videoUrl: "https://www.youtube.com/watch?v=pbkMDlAkooM",
+    preview: {
+      image: "/previews/doppelneuron.webp",
+      alt: "Doppelneuron comparing the electrical bursts of two simulated neurons",
+      embed: { kind: "app", src: "https://pxjakh.github.io/doppelneuron/dist/" },
+    },
   },
   {
     id: "shadebell",
@@ -163,6 +183,11 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/pxjakh/shadebell",
     devpostUrl: "https://devpost.com/software/shadebell-kmpf2o",
     videoUrl: "https://www.youtube.com/watch?v=ZuDR6mIn9MY",
+    preview: {
+      image: "/previews/shadebell.webp",
+      alt: "ShadeBell showing a school timetable colored by how hot each lesson feels",
+      embed: { kind: "app", src: "https://pxjakh.github.io/shadebell/app/" },
+    },
   },
   {
     id: "oneisland",
@@ -195,6 +220,11 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/SuhaasMandava/OneIsland",
     devpostUrl: "https://devpost.com/software/oneisland-dreamhacks",
     videoUrl: null,
+    preview: {
+      image: "/previews/oneisland.webp",
+      alt: "The OneIsland welcome screen",
+      embed: { kind: "app", src: "https://one-island.vercel.app" },
+    },
   },
   {
     id: "chaperone",
@@ -222,5 +252,6 @@ export const projects: Project[] = [
     repoUrl: null,
     devpostUrl: null,
     videoUrl: null,
+    preview: null,
   },
 ];

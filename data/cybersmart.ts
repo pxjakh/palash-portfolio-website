@@ -1,3 +1,5 @@
+import type { ProductPreview } from "./types";
+
 export const cybersmart = {
   name: "CyberSmart Youth",
   role: "Founder",
@@ -12,6 +14,11 @@ export const cybersmart = {
   ],
   format:
     "Each course takes about 30 minutes: a video, two quizzes, and a certificate. Free live classes start in February 2027.",
+  preview: {
+    image: "/previews/cybersmart.webp",
+    alt: "The CyberSmart Youth home page",
+    embed: { kind: "app", src: "https://pxjakh.github.io/cybersmartyouth/" },
+  } as ProductPreview,
 };
 
 export interface ScamMessage {

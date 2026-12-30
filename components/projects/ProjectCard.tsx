@@ -2,7 +2,9 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { useSite } from "@/components/layout/Providers";
+import { BrowserBar } from "@/components/ui/BrowserBar";
 import { trackSpotlight } from "@/components/ui/spotlight";
 import type { Project } from "@/data/types";
 import { projectMeta } from "@/lib/project-meta";
@@ -23,14 +25,28 @@ export function ProjectCard({ project, wide }: { project: Project; wide: boolean
     >
       <article
         onPointerMove={trackSpotlight}
-        className={`glass spotlight group relative grid h-full gap-8 p-6 md:p-8 ${
-          wide ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""
-        }`}
+        className={`glass spotlight group relative grid h-full gap-7 p-5 md:p-7 ${
+          project.preview && !wide ? "grid-rows-[auto_1fr]" : ""
+        } ${wide ? "lg:grid-cols-[1fr_1.1fr] lg:items-center" : ""}`}
       >
+        {project.preview && project.liveUrl && (
+          <div
+            className={`overflow-hidden rounded-xl border border-line ${wide ? "lg:order-last" : ""}`}
+          >
+            <BrowserBar url={project.liveUrl} />
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <Image
+                src={project.preview.image}
+                alt={project.preview.alt}
+                fill
+                sizes={wide ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            </div>
+          </div>
+        )}
         <div className="flex h-full flex-col">
-          <p className="text-sm text-muted">
-            {projectMeta(project)}
-          </p>
+          <p className="text-sm text-muted">{projectMeta(project)}</p>
           <h4
             className={`mt-3 font-semibold tracking-tight text-balance ${
               wide ? "text-3xl md:text-5xl" : "text-2xl md:text-[1.75rem]"
@@ -45,9 +61,7 @@ export function ProjectCard({ project, wide }: { project: Project; wide: boolean
               {project.title}
             </button>
           </h4>
-          {project.subtitle && (
-            <p className="mt-1 text-lg text-copper-ink">{project.subtitle}</p>
-          )}
+          {project.subtitle && <p className="mt-1 text-lg text-copper-ink">{project.subtitle}</p>}
           <p className="mt-4 max-w-prose text-muted">{project.summary}</p>
           <div className="mt-auto flex items-end justify-between gap-4 pt-7">
             <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
@@ -86,7 +100,7 @@ export function ProjectCard({ project, wide }: { project: Project; wide: boolean
             </ul>
           )}
         </div>
-        {wide && (
+        {wide && !project.preview && (
           <div className="hidden lg:block">
             <FlowDiagram flow={project.flow} />
           </div>

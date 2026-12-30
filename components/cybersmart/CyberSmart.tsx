@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { buttonPrimary } from "@/components/ui/button";
+import { ProductFrame } from "@/components/ui/ProductFrame";
 import { Reveal } from "@/components/ui/Reveal";
 import { cybersmart } from "@/data/cybersmart";
 import { ScamGame } from "./ScamGame";
@@ -41,6 +42,14 @@ export function CyberSmart() {
         </Reveal>
         <Reveal delay={0.08}>
           <ScamGame />
+        </Reveal>
+        <Reveal className="lg:col-span-2">
+          <ProductFrame
+            name={cybersmart.name}
+            url={cybersmart.siteUrl}
+            preview={cybersmart.preview}
+            sizes="(min-width: 1200px) 1136px, 100vw"
+          />
         </Reveal>
       </div>
     </section>

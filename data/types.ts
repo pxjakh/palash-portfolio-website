@@ -31,6 +31,14 @@ export interface ProjectFlow {
   outputs: string[];
 }
 
+/** A picture of the product, and what plays inside the frame when someone presses it. */
+export interface ProductPreview {
+  image: string;
+  alt: string;
+  /** "app" runs the real site in the frame. Use "video" when the site can't be embedded. */
+  embed: { kind: "app" | "video"; src: string };
+}
+
 export interface Project {
   id: string;
   kind: "hackathon" | "concept";
@@ -52,6 +60,7 @@ export interface Project {
   repoUrl: string | null;
   devpostUrl: string | null;
   videoUrl: string | null;
+  preview: ProductPreview | null;
 }
 
 export interface ExperienceEntry {
